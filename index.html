@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyondo Hardware Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    .dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0a3d62;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 6px 8px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+      background: #1e5a85;
+    }
+
+    .user-info {
+      margin-top: auto;
+    }
+
+    .user-info button {
+      background: #e74c3c;
+      border: none;
+      padding: 8px 12px;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    /* Generic card style */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card h1, .card h2, .card h3 {
+      margin-top: 0;
+      color: #0a3d62;
+    }
+
+    .card p {
+      margin: 5px 0;
+    }
+
+    .card span {
+      font-size: 0.9em;
+      color: #777;
+    }
+
+    .card.alert {
+      border-left: 5px solid #e74c3c;
+    }
+
+    /* Grid for summary metrics */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Nyondo Hardware</h2>
+      <ul>
+        <li><a href="overview.html">Overview</a></li>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="stock inentory.html">Stock inventory</a></li>
+        <li><a href="record sale.html">Record sale</a></li>
+        <li><a href="scheme.html">Credit scheme</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="user management.html">User management</a></li>
+      </ul>
+      <div class="user-info">
+        <p>Admin User — Administrator</p>
+        <button>Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Greeting card -->
+      <div class="card">
+        <h1>Good morning, Admin</h1>
+        <p>Admin overview — Full business summary — Friday, 10 April</p>
+      </div>
+
+      <!-- Summary metrics cards -->
+      <div class="cards-grid">
+        <div class="card">
+          <h3>TODAY’S REVENUE</h3>
+          <p>UGX 0</p>
+          <span>0 sale(s) today</span>
+        </div>
+        <div class="card">
+          <h3>TOTAL PROFIT</h3>
+          <p>UGX 0</p>
+          <span>all-time estimate</span>
+        </div>
+        <div class="card alert">
+          <h3>LOW STOCK ALERTS</h3>
+          <p>2</p>
+          <span>need restocking</span>
+        </div>
+        <div class="card">
+          <h3>SUPPLIER DEBT</h3>
+          <p>UGX 850,000</p>
+          <span>credit owed</span>
+        </div>
+        <div class="card">
+          <h3>STOCK LINES</h3>
+          <p>12</p>
+          <span>product types</span>
+        </div>
+        <div class="card">
+          <h3>SCHEME MEMBERS</h3>
+          <p>2</p>
+          <span>active depositors</span>
+        </div>
+        <div class="card">
+          <h3>SCHEME SAVINGS</h3>
+          <p>UGX 770,000</p>
+          <span>total held</span>
+        </div>
+        <div class="card">
+          <h3>ALL-TIME SALES</h3>
+          <p>0</p>
+          <span>transactions</span>
+        </div>
+      </div>
+
+      <!-- Recent sales card -->
+      <div class="card">
+        <h2>Recent sales</h2>
+        <p>No sales yet</p>
+      </div>
+
+      <!-- Stock alerts card -->
+      <div class="card">
+        <h2>Stock alerts</h2>
+        <ul>
+          <li>Roofing nails (5kg) — Qty: 4</li>
+          <li>Wheelbarrow — Qty: 2</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

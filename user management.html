@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyondo Hardware - User Management</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    .dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0a3d62;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 6px 8px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+      background: #1e5a85;
+    }
+
+    .user-info {
+      margin-top: auto;
+    }
+
+    .user-info button {
+      background: #e74c3c;
+      border: none;
+      padding: 8px 12px;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card h1, .card h2 {
+      margin-top: 0;
+      color: #0a3d62;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .btn {
+      background: #27ae60;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #219150;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table th, table td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+
+    table th {
+      background: #0a3d62;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Nyondo Hardware</h2>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="stock inentory.html">Stock inventory</a></li>
+        <li><a href="record sale.html">Record sale</a></li>
+        <li><a href="scheme.html">Credit scheme</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="user management.html">User management</a></li>
+      </ul>
+      <div class="user-info">
+        <p>Admin User — Administrator</p>
+        <button><a href="login.html">Sign out</a></button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top info card -->
+      <div class="card">
+        <h1>User Management</h1>
+        <p>Register new users and manage existing accounts.</p>
+      </div>
+
+      <!-- Dummy User Registration Form -->
+      <div class="card">
+        <h2>Add New User</h2>
+        <form>
+          <div class="form-group">
+            <label for="username">Full name</label>
+            <input type="text" id="username" placeholder="e.g. John Doe">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="e.g. john@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="role">Role</label>
+            <select id="role">
+              <option>Administrator</option>
+              <option>Manager</option>
+              <option>Cashier</option>
+              <option>Stock Clerk</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+          </div>
+
+          <button class="btn">Add User</button>
+        </form>
+      </div>
+
+      <!-- Dummy User Table -->
+      <div class="card">
+        <h2>Existing Users</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Admin User</td>
+              <td>admin@nyondo.com</td>
+              <td>Administrator</td>
+            </tr>
+            <tr>
+              <td>Jane Smith</td>
+              <td>jane@nyondo.com</td>
+              <td>Cashier</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

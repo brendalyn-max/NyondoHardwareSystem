@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyondo Hardware - Record Sale</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    .dashboard {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #0a3d62;
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 10px 0;
+    }
+
+    .sidebar ul li a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 6px 8px;
+      border-radius: 4px;
+      transition: background 0.3s;
+    }
+
+    .sidebar ul li a:hover {
+      background: #1e5a85;
+    }
+
+    .user-info {
+      margin-top: auto;
+    }
+
+    .user-info button {
+      background: #e74c3c;
+      border: none;
+      padding: 8px 12px;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    .card h1, .card h2 {
+      margin-top: 0;
+      color: #0a3d62;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 8px 15px;
+      background: #eee;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tab.active {
+      background: #0a3d62;
+      color: white;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    .summary {
+      margin-top: 20px;
+    }
+
+    .summary p {
+      margin: 5px 0;
+      font-weight: bold;
+    }
+
+    .btn {
+      background: #27ae60;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #219150;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 20px;
+    }
+
+    .flex-col {
+      flex: 1;
+    }
+
+    .last-receipt {
+      background: #f9f9f9;
+      border: 1px dashed #ccc;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>Nyondo Hardware</h2>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="stock inentory.html">Stock inventory</a></li>
+        <li><a href="record sale.html">Record sale</a></li>
+        <li><a href="scheme.html">Credit scheme</a></li>
+        <li><a href="receipts.html">Receipts</a></li>
+        <li><a href="suppliers.html">Suppliers</a></li>
+        <li><a href="reports.html">Reports</a></li>
+        <li><a href="user management.html">User management</a></li>
+      </ul>
+      <div class="user-info">
+        <p>Admin User — Administrator</p>
+        <button>Sign out</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Top-most info card -->
+      <div class="card">
+        <h1>Good afternoon, Admin</h1>
+        <p>Record sale — Process customer transactions</p>
+      </div>
+
+      <!-- Record Sale Card -->
+      <div class="card">
+        <h1>Record Sale</h1>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <div class="tab active">Walk-in</div>
+          <div class="tab">Wholesale</div>
+          <div class="tab">Scheme pickup</div>
+        </div>
+
+        <div class="flex-row">
+          <!-- Sale Form -->
+          <div class="flex-col">
+            <div class="form-group">
+              <label for="customer">Customer name</label>
+              <input type="text" id="customer" placeholder="Optional for walk-in">
+            </div>
+
+            <div class="form-group">
+              <label for="product">Product</label>
+              <select id="product">
+                <option>-- select product --</option>
+                <option>Roofing nails (5kg)</option>
+                <option>Wheelbarrow</option>
+                <option>Hammer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="quantity">Quantity</label>
+              <input type="number" id="quantity" value="1">
+            </div>
+
+            <div class="form-group">
+              <label for="price">Unit price (UGX)</label>
+              <input type="number" id="price" value="0">
+            </div>
+
+            <div class="form-group">
+              <label for="delivery">Delivery</label>
+              <select id="delivery">
+                <option>No delivery</option>
+                <option>Home delivery</option>
+              </select>
+            </div>
+
+            <div class="summary">
+              <p>Subtotal: UGX 0</p>
+              <p>Delivery: UGX 0</p>
+              <p>Total: UGX 0</p>
+            </div>
+
+            <button class="btn">Record sale + issue receipt</button>
+          </div>
+
+          <!-- Last Receipt -->
+          <div class="flex-col">
+            <h2>Last receipt</h2>
+            <div class="last-receipt">
+              Complete a sale to see receipt here.
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
